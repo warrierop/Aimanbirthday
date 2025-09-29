@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aiman 🎂💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Quicksand',sans-serif;overflow:hidden;background:#ffeaf6;user-select:none;}
+
+  .scene{display:none;height:100vh;width:100vw;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:20px;}
+  .active{display:flex;animation:fadeScene 1s ease;}
+  @keyframes fadeScene{from{opacity:0;}to{opacity:1;}}
+
+  /* ✨ Intro */
+  #intro{background:linear-gradient(135deg,#ffb3c6,#cdb4db);color:white;}
+  #introText{font-family:'Sacramento',cursive;font-size:2rem;text-shadow:0 0 12px #fff;white-space:pre-line;line-height:1.5;padding:20px;}
+  .stars{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:0;}
+  .star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 2s infinite;}
+  @keyframes twinkle{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* 🎁 Gift */
+  #gift{background:linear-gradient(135deg,#fcbad3,#a1c4fd);}
+  .gift-box{width:150px;height:150px;background:linear-gradient(135deg,#ff65a3,#ff87b2);border-radius:10px;position:relative;animation:bounce 1.5s infinite;}
+  .ribbon-h,.ribbon-v{position:absolute;background:#fff;}
+  .ribbon-h{top:50%;left:0;width:100%;height:18px;transform:translateY(-50%);}
+  .ribbon-v{left:50%;top:0;width:18px;height:100%;transform:translateX(-50%);}
+  .gift-lid{position:absolute;top:0;left:0;width:100%;height:40px;background:linear-gradient(135deg,#ff4a91,#ff65a3);border-radius:10px 10px 0 0;transition:transform .8s ease;}
+  .gift-lid.open{transform:translateY(-80px) rotate(-15deg);}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .heart{font-size:2rem;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;animation:popUp 1s forwards;}
+  @keyframes popUp{0%{opacity:0;transform:translate(-50%,-50%) scale(0);}100%{opacity:1;transform:translate(-50%,-50%) scale(1.5);}}
+  .happyMsg{font-family:'Sacramento',cursive;font-size:2.2rem;color:white;text-shadow:0 0 12px #fff;margin-top:20px;display:none;padding:10px;}
+
+  /* 📖 Diary */
+  #diary{background:#fffafc;}
+  .book{width:90%;max-width:650px;min-height:50%;background:#fff;border:4px solid #ffb3c6;border-radius:12px;
+    box-shadow:0 0 30px rgba(0,0,0,0.15);padding:25px;line-height:1.6;}
+  .note{display:none;font-size:1.4rem;color:#333;animation:fadeIn 1s ease;white-space:pre-line;font-family:'Quicksand',sans-serif;}
+  .note.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  .controls{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  #toFinal{display:none;}
+
+  /* 🎂 Cake */
+  #cakeScene{background:linear-gradient(135deg,#fbc2eb,#a6c1ee);color:#fff;}
+  .cake{width:160px;height:100px;background:#ffb3c6;border-radius:0 0 20px 20px;position:relative;margin-bottom:20px;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+  .cake::before{content:"";position:absolute;top:-40px;left:0;width:100%;height:40px;background:#ff9a9e;border-radius:20px 20px 0 0;}
+  .candles{position:absolute;top:-60px;left:50%;transform:translateX(-50%);display:flex;}
+  .candle{width:12px;height:40px;background:#fff;margin:0 10px;position:relative;border-radius:3px;}
+  .flame{width:14px;height:18px;background:orange;border-radius:50%;position:absolute;top:-18px;left:50%;transform:translateX(-50%);opacity:0;}
+  .lit .flame{opacity:1;animation:flicker .4s infinite alternate;}
+  @keyframes flicker{from{transform:translateX(-50%) scale(1);}to{transform:translateX(-50%) scale(1.2);} }
+
+  /* 🌌 Final */
+  #final{background:#1a1a40;color:white;}
+  canvas{position:absolute;top:0;left:0;width:100%;height:100%;}
+  .finalMsg{z-index:2;position:relative;font-family:'Sacramento',cursive;font-size:2rem;text-shadow:0 0 20px #ff65a3;padding:20px;}
+
+  /* Buttons */
+  button{margin-top:20px;padding:12px 24px;border:none;border-radius:30px;font-size:1rem;cursor:pointer;color:white;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);box-shadow:0 0 12px rgba(255,100,150,0.6);transition:transform .3s,box-shadow .3s;}
+  button:hover{transform:scale(1.08);box-shadow:0 0 20px rgba(255,100,150,1);}
+  button:disabled{opacity:0.5;cursor:not-allowed;}
+
+  @media(max-width:600px){
+    #introText{font-size:1.3rem;}
+    .note{font-size:1.2rem;}
+    .cake{width:120px;height:80px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Music (no controls visible) -->
+<audio id="bgMusic" loop autoplay>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Intro -->
+<div class="scene active" id="intro">
+  <div class="stars" id="stars"></div>
+  <div id="introText"></div>
+</div>
+
+<!-- Gift -->
+<div class="scene" id="gift">
+  <div class="gift-box" id="giftBox">
+    <div class="gift-lid" id="giftLid"></div>
+    <div class="ribbon-h"></div><div class="ribbon-v"></div>
+  </div>
+  <div class="happyMsg" id="happyMsg">🎉 Happy Birthday, Dumb girl, 🎂</div>
+  <button id="toDiary" style="display:none;">Open Your Birthday letter 📖</button>
+</div>
+
+<!-- Diary -->
+<div class="scene" id="diary">
+  <div class="book">
+    <div class="note">💌 Dear Aiman, Today is your birthday, I just wanted to wish you a happy birthday lol. Honestly, I do not know much what to write ig lol. You are truely a dumb person but you are also kinda nice ig? idk. On my birthday you gave me a letter which was kinda nice so i also wanted to make something for you. Couldn't make anything better exccept this trash website sadly haha😭😭 (aur kuch ata hi nhi, kya kro?) I don't even know if i will give it to you but if you are reading this stupid text so OFC i have showed this to you. How far I know, you like birthdays so I hope you enjoy this day and it could be a little special day for you ameen. </div>
+    <div class="note">🌸 So now I dont know what to write or how to write, so I am having the letter and bracalet you gave right now in my hand and seeing what you wrote so i can write something from that ajeeb. Okay, so it's always fun playing with you, kami and amna appie & the best part is that we both do cheating togeather and we always win whenever we are at the same team somehow😭😭😭. So yes, it's always fun with you either we are talking or playing or doing anything either online or irl maybe it's because of the fact that I am so gooooood ig (JK). Now you are going to be 18 Ma sha allah, Do tell me how does it feel like 😭😭😭</div>
+    <div class="note">🎂 One of the most fun part is when we all cousin play hide n seek yk it's fun and talking is also fun with you guys. Tho, ham bohat zyada hi bewaqofo walli baate krte he like wth is december the best month or september. Still it's fun idk why? I never thought these stupid talks can be fun bruh 😭😭.Now let's see when we meet. Like i want to meet you guys kami amna appie etc but also don't wanna meet lol because it's gonna be awkward, and for which I am really sorry as apparently I am dumb somehow . </div>
+    <div class="note">💖 I didn’t really know what to make And what you will like, since I’ve never written letters or done stuff like this before. I don’t know if you’ll even like this ajeeb website, even tho it's so stupid to give someone a website lol, yk my exams are also going on so i just made it in a hurry sorry like i dont even know if you will even like it or not but yea. Still, I hope it makes you smile. </div>
+    <div class="note">💗 On a serious note, Happy Birthday ❤️ May Allah guide you, and help you succeed in everything you want to do. Best of luck for your future or whatever you wanna do ameen. Yea so i hope you like this as ofc I don't  make websites like these of birthdays so i don't know what to add in it and stuff. ALSO Don't show or tell anyone about this website 😭😭. Anyways happy birthday & Bye Bye</div>
+  </div>
+  <div class="controls">
+    <button id="prevBtn">⬅ Prev</button>
+    <button id="nextBtn">Next ➡</button>
+  </div>
+  <button id="toFinal">Final Surprise✨</button>
+</div>
+<!-- Cake -->
+<div class="scene" id="cakeScene">
+  <div class="cake">
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+  </div>
+  <p id="cakeMsg">🎂 Lighting the candles for you SO WAIT DUMB...</p>
+</div>
+
+<!-- Final -->
+<div class="scene" id="final">
+  <canvas id="fireworks"></canvas>
+  <div class="finalMsg">You are Dumb but still you are nice okay so, 💕<br>Happy Birthday once again 🎂💖</div>
+</div>
+
+<script>
+/* Scene switcher */
+function showScene(id){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* Stars */
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.top=Math.random()*100+'%';
+  s.style.left=Math.random()*100+'%';
+  document.getElementById('stars').appendChild(s);
+}
+
+/* Intro typing auto */
+const introLines=["Once upon a time… 🌌","A dumb person called Aiman was born 💖","And today is her day 🎂","This is just for you, Aiman ✨"];
+let introIndex=0;
+function typeIntro(){
+  if(introIndex<introLines.length){
+    document.getElementById('introText').innerText=introLines[introIndex];
+    introIndex++;setTimeout(typeIntro,2500);
+  } else setTimeout(startGift,2000);
+}
+typeIntro();
+
+/* Gift auto */
+function startGift(){
+  showScene("gift");
+  setTimeout(()=>{
+    document.getElementById('giftLid').classList.add('open');
+    const heart=document.createElement('div');
+    heart.className='heart';heart.innerText='💖';
+    document.getElementById('giftBox').appendChild(heart);
+    new Audio("https://assets.mixkit.co/sfx/download/mixkit-unlock-game-notification-253.wav").play();
+    setTimeout(()=>{
+      document.getElementById('happyMsg').style.display='block';
+      document.getElementById('toDiary').style.display='inline-block';
+    },1200);
+  },1500);
+}
+
+/* Diary notes */
+const notes=document.querySelectorAll('.note');
+let currentNote=0;
+function showNote(i){
+  notes.forEach((n,idx)=>n.classList.toggle('active',idx===i));
+  document.getElementById('prevBtn').disabled=(i===0);
+  document.getElementById('nextBtn').disabled=(i===notes.length-1);
+  if(i===notes.length-1){
+    document.getElementById('toFinal').style.display='inline-block';
+  } else {
+    document.getElementById('toFinal').style.display='none';
+  }
+}
+showNote(0);
+document.getElementById('nextBtn').onclick=()=>{if(currentNote<notes.length-1){currentNote++;showNote(currentNote);}};
+document.getElementById('prevBtn').onclick=()=>{if(currentNote>0){currentNote--;showNote(currentNote);}};
+document.getElementById('toDiary').onclick=()=>showScene('diary');
+document.getElementById('toFinal').onclick=()=>startCake();
+
+/* Cake auto lighting */
+function startCake(){
+  showScene("cakeScene");
+  const candles=document.querySelectorAll('.candle');
+  let lit=0;
+  function lightNext(){
+    if(lit<candles.length){
+      candles[lit].classList.add('lit');
+      new Audio("https://assets.mixkit.co/sfx/download/mixkit-match-strike-1952.wav").play();
+      lit++;
+      setTimeout(lightNext,2000);
+    } else {
+      document.getElementById('cakeMsg').innerText="✨ Make a wish... 💖";
+      setTimeout(startFinal,3000);
+    }
+  }
+  lightNext();
+}
+
+/* Final fireworks */
+function startFinal(){
+  showScene("final");
+}
+const canvas=document.getElementById('fireworks');const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+const particles=[];
+function Firework(x,y,color){this.x=x;this.y=y;this.color=color;this.radius=Math.random()*4+2;this.vx=(Math.random()-0.5)*4;this.vy=(Math.random()-0.5)*4;this.alpha=1;}
+Firework.prototype.update=function(){this.x+=this.vx;this.y+=this.vy;this.alpha-=0.01;}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.update();ctx.globalAlpha=p.alpha;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();
+    if(p.alpha<=0)particles.splice(i,1);}
+  requestAnimationFrame(animate);}
+setInterval(()=>{const x=Math.random()*canvas.width;const y=Math.random()*canvas.height/2;
+  for(let i=0;i<25;i++){particles.push(new Firework(x,y,'hsl('+Math.random()*360+',100%,60%)'));}},900);
+animate();
+</script>
+</body>
+</html>
